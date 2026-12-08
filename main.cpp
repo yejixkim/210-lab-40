@@ -120,10 +120,56 @@ int main() {
         {"S020", "Root", "11/20/2026", "Completed", 17.5}
     };
 
-    displaySamples(samples);
+   int choice;
 
-    addSample(samples);
-    displaySamples(samples);
+    do {
+        cout << "\n========== Lab Sample Tracking Manager ==========\n";
+        cout << "1. Display all samples\n";
+        cout << "2. Search for a sample by ID\n";
+        cout << "3. Add a new sample\n";
+        cout << "4. Add a sample to the processing queue\n";
+        cout << "5. Process the next sample\n";
+        cout << "6. View recently completed samples\n";
+        cout << "7. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            case 1:
+                displaySamples(samples);
+                break;
+
+            case 2:
+                cout << "\nComing soon!\n";
+                break;
+
+            case 3:
+                addSample(samples);
+                break;
+
+            case 4:
+                cout << "\nComing soon!\n";
+                break;
+
+            case 5:
+                cout << "\nComing soon!\n";
+                break;
+
+            case 6:
+                cout << "\nComing soon!\n";
+                break;
+
+            case 7:
+                cout << "\nExiting Lab Sample Tracking Manager. Goodbye!\n";
+                break;
+
+            default:
+                cout << "\nInvalid choice. Please enter a number from 1 to 7.\n";
+        }
+
+    } while (choice != 7);
 
     return 0;
 }
