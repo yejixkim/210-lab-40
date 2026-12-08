@@ -36,11 +36,62 @@ void displaySamples(const vector<Sample>& samples) {
              << setw(12) << sample.sampleID
              << setw(10) << sample.sampleType
              << setw(15) << sample.collectionDate
-             << setw(15) << sample.status
-             << sample.dnaConcentration << endl;
+             << setw(15) << sample.status;
+
+        if (sample.status == "Completed") {
+            cout << sample.dnaConcentration;
+        }
+        else {
+            cout << "N/A";
+        }
+
+        cout << endl;
     }
 
     cout << "\nTotal samples: " << samples.size() << endl;
+}
+
+// add a new sample to the vector
+void addSample(vector<Sample>& samples) {
+
+    Sample newSample;
+
+    cout << "\n========== Add New Sample ==========\n";
+
+    cout << "Enter sample ID: ";
+    cin >> newSample.sampleID;
+
+    cout << "Enter sample type: ";
+    cin >> newSample.sampleType;
+
+    cout << "Enter collection date (MM/DD/YYYY): ";
+    cin >> newSample.collectionDate;
+
+    do {
+        cout << "Enter processing status (Arrived, Extraction, Completed): ";
+        cin >> newSample.status;
+
+    if (newSample.status != "Arrived" &&
+        newSample.status != "Extraction" &&
+        newSample.status != "Completed") {
+        cout << "Invalid status. Please try again.\n";
+        }
+
+    } while (newSample.status != "Arrived" &&
+            newSample.status != "Extraction" &&
+            newSample.status != "Completed");
+
+        if (newSample.status == "Completed") {
+            cout << "Enter DNA concentration (ng/uL): ";
+            cin >> newSample.dnaConcentration;
+        }
+        else {
+            newSample.dnaConcentration = 0.0;
+        }
+
+    samples.push_back(newSample);
+
+    cout << "\nSample added successfully!\n";
 }
 
 int main() {
@@ -48,27 +99,30 @@ int main() {
     // store all laboratory samples in a vector
     vector<Sample> samples = {
         {"S001", "Soil", "11/01/2026", "Completed", 12.5},
-        {"S002", "Soil", "11/02/2026", "Pending", 8.7},
-        {"S003", "Root", "11/03/2026", "Processing", 15.2},
+        {"S002", "Soil", "11/02/2026", "Arrived", 0.0},
+        {"S003", "Root", "11/03/2026", "Extraction", 0.0},
         {"S004", "Soil", "11/04/2026", "Completed", 22.1},
-        {"S005", "Plant", "11/05/2026", "Pending", 6.4},
-        {"S006", "Soil", "11/06/2026", "Processing", 18.9},
+        {"S005", "Plant", "11/05/2026", "Arrived", 0.0},
+        {"S006", "Soil", "11/06/2026", "Extraction", 0.0},
         {"S007", "Root", "11/07/2026", "Completed", 11.3},
-        {"S008", "Plant", "11/08/2026", "Pending", 9.8},
+        {"S008", "Plant", "11/08/2026", "Arrived", 0.0},
         {"S009", "Soil", "11/09/2026", "Completed", 25.6},
-        {"S010", "Root", "11/10/2026", "Processing", 14.7},
-        {"S011", "Soil", "11/11/2026", "Pending", 7.2},
+        {"S010", "Root", "11/10/2026", "Extraction", 0.0},
+        {"S011", "Soil", "11/11/2026", "Arrived", 0.0},
         {"S012", "Plant", "11/12/2026", "Completed", 19.4},
-        {"S013", "Soil", "11/13/2026", "Processing", 13.6},
-        {"S014", "Root", "11/14/2026", "Pending", 10.1},
+        {"S013", "Soil", "11/13/2026", "Extraction", 0.0},
+        {"S014", "Root", "11/14/2026", "Arrived", 0.0},
         {"S015", "Plant", "11/15/2026", "Completed", 21.8},
-        {"S016", "Soil", "11/16/2026", "Pending", 5.9},
-        {"S017", "Root", "11/17/2026", "Processing", 16.3},
+        {"S016", "Soil", "11/16/2026", "Arrived", 0.0},
+        {"S017", "Root", "11/17/2026", "Extraction", 0.0},
         {"S018", "Soil", "11/18/2026", "Completed", 24.2},
-        {"S019", "Plant", "11/19/2026", "Pending", 8.1},
+        {"S019", "Plant", "11/19/2026", "Arrived", 0.0},
         {"S020", "Root", "11/20/2026", "Completed", 17.5}
     };
 
+    displaySamples(samples);
+
+    addSample(samples);
     displaySamples(samples);
 
     return 0;
