@@ -59,16 +59,24 @@ void addSample(vector<Sample>& samples) {
 
     cout << "\n========== Add New Sample ==========\n";
 
-    cout << "Enter sample ID: ";
-    cin >> newSample.sampleID;
+    bool duplicateID;
 
-    // check whether the sample ID already exists
-    for (const Sample& sample : samples) {
-        if (sample.sampleID == newSample.sampleID) {
-            cout << "\nError: This sample ID already exists.\n";
-            return;
+    do {
+        duplicateID = false;
+
+        cout << "Enter sample ID: ";
+        cin >> newSample.sampleID;
+
+        // check whether the sample ID already exists
+        for (const Sample& sample : samples) {
+            if (sample.sampleID == newSample.sampleID) {
+                cout << "\nError: This sample ID already exists. Please enter another ID.\n";
+                duplicateID = true;
+                break;
+            }
         }
-    }
+
+    } while (duplicateID);
 
     cout << "Enter sample type: ";
     cin >> newSample.sampleType;
